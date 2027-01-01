@@ -1,0 +1,21 @@
+property_id,season,weekly_rate,nightly_rate,package_rate,check
+P1,Peak,3400,,,ok
+P1,Off,1500,260,,ok
+P1,Memorial Day weekend,,,900,ok
+P1,July 4th weekend,4100,,,ok
+P1,Labor Day weekend,,,900,ok
+P2,Peak,4800,,,ok
+P2,Off,2100,360,,ok
+P2,Memorial Day weekend,,,1300,ok
+P2,July 4th weekend,5600,,,ok
+P2,Labor Day weekend,,,800,ok
+P3,Peak,2200,,,ok
+P3,Off,950,170,,ok
+P3,Memorial Day weekend,,,650,ok
+P3,July 4th weekend,2700,,,ok
+P3,Labor Day weekend,,,650,ok
+P4,Peak,6200,,,ok
+P4,Off,2800,480,,ok
+P4,Memorial Day weekend,,,1700,ok
+P4,July 4th weekend,7400,,,ok
+P4,Labor Day weekend,,,1700,ok

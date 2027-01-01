@@ -1,0 +1,6 @@
+property_id,season,first_night,last_night,min_nights,checkin_day
+ALL,Off,,,2,
+ALL,Peak,2027-06-26,2027-08-20,7,Saturday
+ALL,Peak,2028-06-24,2028-08-18,7,Saturday
+P3,Off,,,3,
+P4,Peak,2027-06-19,2027-08-26,7,Saturday

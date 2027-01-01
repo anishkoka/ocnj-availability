@@ -1,0 +1,11 @@
+id,name,bedrooms,bathrooms,sleeps,pets,parking,beach_blocks,area,page_url,cleaning_fee,description
+P1,"Sample Condo A (2BR, beach block)",2,2,6,no,yes,0,Downtown,,175,"SAMPLE DESCRIPTION. Bright two-bedroom condo on the beach block with a balcony facing the ocean. Sleeps six.
+
+Open kitchen and living area, two full baths, washer and dryer, one off-street parking space, beach tags provided."
+P2,"Sample Condo B (3BR, near beach)",3,2,8,yes,yes,2,Midtown,,225,"SAMPLE DESCRIPTION. Three bedrooms, two baths, two blocks from the beach. Pets welcome with approval.
+
+Fully equipped kitchen, central air, outdoor shower, two parking spaces."
+P3,"Sample Condo C (1BR, downtown)",1,1,4,no,no,1,Downtown,,125,"SAMPLE DESCRIPTION. One-bedroom with a sleeper sofa, one block from the boardwalk and restaurants. Ideal for couples or a small family."
+P4,"Sample Condo D (4BR, north end)",4,3,10,yes,yes,4,North End,,275,"SAMPLE DESCRIPTION. Spacious four-bedroom, three-bath home in the quiet north end. Large deck, outdoor grill, room for ten.
+
+Pets considered. Two parking spaces."

@@ -1,0 +1,5 @@
+property_id,name,first_night,last_night,min_nights,checkin_day
+ALL,Memorial Day weekend,2027-05-28,2027-05-30,3,Friday
+ALL,July 4th weekend,2027-07-02,2027-07-04,,
+ALL,Labor Day weekend,2027-09-03,2027-09-05,3,Friday
+P2,Labor Day weekend,2027-09-03,2027-09-05,2,

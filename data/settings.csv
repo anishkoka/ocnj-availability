@@ -1,0 +1,15 @@
+key,value,note
+last_updated,2026-12-21,Type today's date after you finish updating Bookings. The website warns guests if it is more than 7 days old.
+site_title,Sample Shore Rentals,Name shown at the top of the page.
+logo,logo.png,Logo: a file name inside the website's images folder (e.g. logo.png) or a full https:// link. Blank = no logo.
+home_url,https://example.com,Link back to the main website. Blank = no link.
+home_label,Back to our main website,Text for that link.
+brokerage_name,[Brokerage registered name],Brokerage name exactly as registered with the state. Shown in the page footer.
+office_phone,[Office phone],Office phone shown in the footer (and tappable on phones).
+office_address,,Office address (optional).
+request_email,bookings@example.com,Where booking-request emails go if the request form is not set up.
+form_url,,Request form link (printed by the setup script). Blank = guests send an email instead.
+form_entry_property,,Request form field id for property (entry.123...). From the setup script.
+form_entry_checkin,,Request form field id for check-in. From the setup script.
+form_entry_checkout,,Request form field id for check-out. From the setup script.
+form_entry_nights,,Request form field id for nights. From the setup script.
