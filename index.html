@@ -124,6 +124,17 @@ dialog#reqdlg::backdrop{background:rgba(20,30,40,.55)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .rqacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 #rq-err:empty{display:none}
+
+/* keep the stay panel and Request button in view while choosing dates */
+@media(min-width:821px){.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.reqbar{display:none}
+@media(max-width:820px){
+ #one.hasbar{padding-bottom:88px}
+ .reqbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+ .reqbar .rqtxt{display:flex;flex-direction:column;min-width:0;font-size:15px}
+ .reqbar .rqtxt span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .reqbar .btn{flex:none;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -598,7 +609,7 @@ function renderOne(){
   if(!p){return;}
   var t=todayISO(),a=sel.inD,b=sel.outD,set=data.booked[p.id]||{};
   var rc=ruleCheck(p.id,a,b,t);
-  var ctx="";
+  var ctx="",bar="";
   if(a&&b){
     var all=rc.reasons.slice();
     if(!rc.reasons.length){
@@ -610,6 +621,8 @@ function renderOne(){
       var hol=rc.holidays.map(function(h){return '<span class="badge hol">'+esc(h)+'</span>';}).join("");
       var lines=rateLines(p.id,rc.touched,rc.holidays).map(function(l){return '<li><span>'+esc(l[0])+'</span><strong>'+esc(l[1])+'</strong></li>';}).join("");
       ctx='<div class="banner good"><strong>Available</strong> '+esc(fmt(a))+' \u2013 '+esc(fmt(b))+' ('+rc.nights.length+' nights)</div>'+(hol?'<p>'+hol+'</p>':'')+'<ul class="rates">'+lines+'</ul>'+requestBtn(p,a,b,'Request these dates');
+      var rl=rateLines(p.id,rc.touched,rc.holidays)[0];
+      bar='<div class="reqbar" role="region" aria-label="Request your stay"><div class="rqtxt"><strong>'+esc(fmt(a))+' \u2013 '+esc(fmt(b))+'</strong><span>'+rc.nights.length+' night'+(rc.nights.length===1?"":"s")+(rl?' \u00b7 '+esc(rl[1]):'')+'</span></div>'+requestBtn(p,a,b,'Request')+'</div>';
     }
   }else{
     ctx='<p class="note">Click a check-in date, then a check-out date. The night of the check-out date is not part of your stay.</p>';
@@ -646,6 +659,8 @@ function renderOne(){
     '<div class="legend"><span><i style="background:#fff"></i>Open night</span><span><i style="background:repeating-linear-gradient(135deg,#e3e7ea,#e3e7ea 3px,#d3d9dd 3px,#d3d9dd 6px)"></i>Booked</span>'+(anyHeld?'<span><i style="background:repeating-linear-gradient(135deg,#fdf3d0,#fdf3d0 3px,#f3e2a0 3px,#f3e2a0 6px)"></i>On hold (may reopen)</span>':'')+pk+'<span><i style="background:var(--sel)"></i>Your dates</span><span><i style="background:#6a4fc4;border-radius:50%"></i>Holiday weekend</span></div>'+
     '<div class="months">'+cal+'</div></div>'+
     '<aside class="side"><h4>Your stay</h4>'+ctx+'<h4 style="margin-top:16px">Rates and rules</h4><table class="rt"><tbody>'+rows.join("")+'</tbody></table>'+(hrows?'<h4>Holiday weekends</h4><ul class="rates" style="margin-bottom:12px">'+hrows+'</ul>':'')+(p.clean!=null?'<p class="note">Cleaning fee: '+usd(p.clean)+'. Taxes and other fees extra.</p>':'<p class="note">Cleaning fee, taxes and other fees extra.</p>')+'</aside></div>';
+  $("one").classList.toggle("hasbar",!!bar);
+  if(bar)$("one").insertAdjacentHTML("beforeend",bar);
   $("rulemsg").innerHTML="";
   $("count").textContent="";
 }
@@ -685,6 +700,7 @@ function render(){
   ["w-month","w-nights"].forEach(function(id){$(id).hidden=!ov;});
   document.querySelectorAll(".flt").forEach(function(e){e.hidden=one;});
   $("all").hidden=ov||one;$("one").hidden=ov||!one;$("ov").hidden=!ov;
+  if(ov||!one){$("one").classList.remove("hasbar");var rb0=$("one").querySelector(".reqbar");if(rb0)rb0.remove();}
   if(ov)renderOverview();else if(one)renderOne();else renderAll();
   syncHash();
 }
