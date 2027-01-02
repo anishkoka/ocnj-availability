@@ -182,7 +182,8 @@ dialog#reqdlg::backdrop{background:rgba(20,30,40,.55)}
 <label for="rq-email">Email</label><input id="rq-email" type="email" autocomplete="email" inputmode="email" maxlength="120">
 <label for="rq-phone">Phone</label><input id="rq-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
 <label for="rq-guests" id="rq-guests-l">Number of guests</label><input id="rq-guests" type="number" min="1" max="30" inputmode="numeric">
-<fieldset><legend>Bringing a pet?</legend><div class="pets"><label><input type="radio" name="rq-pet" id="rq-pet-no" value="No">No</label><label><input type="radio" name="rq-pet" id="rq-pet-yes" value="Yes">Yes</label></div></fieldset>
+<p id="rq-nopets" class="note" hidden>This home does not allow pets.</p>
+<fieldset id="rq-pets-fs"><legend>Bringing a pet?</legend><div class="pets"><label><input type="radio" name="rq-pet" id="rq-pet-no" value="No">No</label><label><input type="radio" name="rq-pet" id="rq-pet-yes" value="Yes">Yes</label></div></fieldset>
 <div id="rq-petnote" class="banner warn" hidden></div>
 <label for="rq-heard">How did you find us? (optional)</label><input id="rq-heard" maxlength="120">
 <label for="rq-notes">Anything else we should know? Special requests go here (optional)</label><textarea id="rq-notes" maxlength="1000"></textarea>
@@ -457,6 +458,7 @@ function openReq(pid,a,b){
   $("rq-guests").max=cap;$("rq-guests-l").textContent="Number of guests"+(parseInt(p.sleeps,10)?" (this home sleeps "+cap+")":"");
   ["rq-name","rq-email","rq-phone","rq-guests","rq-heard","rq-notes","rq-site"].forEach(function(id){$(id).value="";$(id).removeAttribute("aria-invalid");});
   $("rq-pet-no").checked=false;$("rq-pet-yes").checked=false;$("rq-petnote").hidden=true;$("rq-err").innerHTML="";
+  $("rq-pets-fs").hidden=!p.pets;$("rq-nopets").hidden=!!p.pets;   // no pets at this home: no question, and the form gets "No"
   $("rq-send").disabled=false;$("rq-send").textContent="Send request";
   $("rq-formwrap").hidden=false;$("rq-donewrap").hidden=true;
   dlg.showModal();
@@ -481,7 +483,7 @@ function sendReq(ev){
   if(rq.sending||!rq.p)return;
   var p=rq.p,a=rq.a,b=rq.b,errs=[],v=function(id){return $(id).value;};
   var name=cleanText(v("rq-name"),80),email=v("rq-email").trim().slice(0,120),phone=cleanPhone(v("rq-phone")),guests=parseInt(v("rq-guests"),10),
-      petEl=document.querySelector("input[name=rq-pet]:checked"),pet=petEl?petEl.value:"",heard=cleanText(v("rq-heard"),120),notes=cleanText(v("rq-notes"),1000),
+      petEl=document.querySelector("input[name=rq-pet]:checked"),pet=p.pets?(petEl?petEl.value:""):"No",heard=cleanText(v("rq-heard"),120),notes=cleanText(v("rq-notes"),1000),
       cap=parseInt(p.sleeps,10)||30;
   if(name.length<2)errs.push(["rq-name","Please enter your name."]);
   if(!validEmail(email))errs.push(["rq-email","Please enter a valid email address so we can reply."]);
